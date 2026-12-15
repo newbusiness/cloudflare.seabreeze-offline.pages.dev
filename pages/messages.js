@@ -3,7 +3,7 @@ const messages = {
   offline: {
     label: 'Offline', heading: "Crikey. We’re offline.",
     body: 'We’ve hit a patch of rough weather. Please try Seabreeze again in a few minutes.',
-    note: 'Thanks for being part of Seabreeze since 1997.'
+    note: "Seabreeze.com.au .. Since '97"
   },
   maintenance: {
     label: 'Maintenance', heading: 'Back on the water soon.',
