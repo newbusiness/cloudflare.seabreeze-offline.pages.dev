@@ -1,0 +1,9 @@
+#!/bin/zsh
+set -eu
+cd "${0:A:h}"
+token_file="${XDG_CONFIG_HOME:-$HOME/.config}/seabreeze/cloudflare-offline.token"
+if [[ -f "$token_file" ]]; then
+  CLOUDFLARE_API_TOKEN="$(< "$token_file")"
+  export CLOUDFLARE_API_TOKEN
+fi
+exec node scripts/cli.mjs "$@"

@@ -1,0 +1,67 @@
+/* Standalone subset of Seabreeze colours. No requests to the origin. */
+:root {
+  color-scheme: only light;
+  --bs-primary: #0068f8;
+  --bs-info: #3c84fc;
+  --bs-warning: #f8c934;
+  --bs-white: #fff;
+  --bs-danger: #d44c15;
+  --bs-dark: #0f172a;
+  --paper: #fff;
+  --wash: #f0f4fc;
+  --sky: #e4f0fc;
+  --ink: #0f172a;
+  --muted: #505a6b;
+  --link: #0454c4;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(8px, 3vw, 36px);
+  background: var(--wash);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+main {
+  width: min(100%, 39rem);
+  min-width: 0;
+  text-align: center;
+  background: var(--paper);
+  border-radius: 22px;
+  box-shadow: 0 12px 46px #0f172a17;
+  overflow: hidden;
+}
+header { background: #0068f8; padding: 10px }
+header img { display: block; margin: auto; object-fit: contain }
+section { padding: clamp(24px, 5vw, 44px) 12px 22px; overflow-wrap: anywhere }
+h1 { font-size: clamp(1.7rem, 5.6vw, 2.6rem); line-height: 1.12; letter-spacing: -.04em; margin: 0 }
+p { max-width: 28rem; margin: 1rem auto; color: var(--muted); text-wrap: pretty }
+strong { color: var(--ink) }
+.retry {
+  display: inline-block;
+  background: #0454c4;
+  padding: .72rem 1.6rem;
+  color: white;
+  font-weight: 650;
+  border-radius: .7rem;
+  text-decoration: none;
+}
+.retry:hover { background: #0068f8 }
+small, details { display: block; margin: 1rem auto 0; font-size: .855rem; color: var(--muted) }
+details { overflow: auto }
+summary { cursor: pointer; color: var(--link); font-weight: 600; margin-bottom: .4rem }
+.sample { margin: 20px auto; max-width: 300px; padding: 20px; background: var(--wash); border-radius: 10px }
+.premium-coast { position: relative; overflow: hidden; background: linear-gradient(var(--paper),var(--sky) 64%) }
+.scene, .clouds { display: block; width: 100%; pointer-events: none }
+.clouds { position: absolute; top: 0 }
+.scene { position: relative; overflow: visible }
+.premium-coast label { position: absolute; top: 0; right: 5px; cursor: pointer }
+.premium-coast input { position: absolute; opacity: 0 }
+.premium-coast span { display: grid; place-items: center; width: 40px; height: 40px; color: var(--muted) }
+.premium-coast span::after { content: 'Ⅱ'; font-weight: 800 }
+.premium-coast input:checked + span::after { content: '▶' }
+.premium-coast input:focus-visible + span { outline: 2px solid var(--link); outline-offset: -3px }

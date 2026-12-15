@@ -1,0 +1,232 @@
+.premium-coast .clouds { opacity: .24; }
+.premium-coast .foam {
+    fill: none;
+    stroke: var(--bs-white);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    opacity: .8;
+}
+.premium-coast .crossing { transform: translateX(-210px); }
+.premium-coast .fishing-line { transform: translate(39px, -25px); }
+.premium-coast .catch, .premium-coast .splash, .premium-coast .surprise { opacity: 0; }
+.premium-coast .snorkeller { transform: translateY(48px); }
+.premium-coast .bubbles circle, .premium-coast .ripple { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .premium-coast label { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .premium-coast .clouds path { animation: coast-drift 85s linear -25s infinite; }
+    .premium-coast .clouds path:nth-child(2) { animation-delay: -61s; animation-duration: 92s; }
+    .premium-coast .clouds path:nth-child(3) { animation-delay: -53s; animation-duration: 108s; }
+    .premium-coast .yacht { animation: coast-sail 38s linear -16s infinite; }
+    .premium-coast .swell { animation: coast-rock 3.8s ease-in-out infinite alternate; }
+    .premium-coast .pennant { animation: coast-flutter 1.15s ease-in-out infinite; }
+    .premium-coast .wave { animation: coast-wave 5s ease-in-out infinite alternate; }
+    .premium-coast .near { animation-duration: 3s; animation-direction: alternate-reverse; }
+    .premium-coast .glints { animation: coast-glint 2s ease-in-out infinite alternate; }
+    .premium-coast .gull { animation: coast-soar 22s ease-in-out infinite; }
+    .premium-coast .companion { animation-duration: 24s; animation-delay: -2s; translate: 0 4px; }
+    .premium-coast .distant { animation-duration: 31s; animation-delay: -9s; translate: 0 -7px; }
+    .premium-coast .wing { animation: coast-flap 3.2s ease-in-out infinite; }
+    .premium-coast .companion .wing { animation-delay: -1.3s; }
+    .premium-coast .distant .wing { animation-duration: 2.6s; }
+
+    /* One fast crossing at a time, with a little open water between passes. */
+    .premium-coast .crossing { animation: coast-pass 22s linear infinite; }
+    .premium-coast .foil { animation-delay: 7s; }
+    .premium-coast .launch { animation: coast-zoom 22s linear 15s infinite; }
+    .premium-coast .kiteboard { animation: coast-kite 22s linear infinite; }
+    .premium-coast .kite-jump { animation: coast-hop 22s infinite; }
+    .premium-coast .kite-rig { animation: coast-steer 22s ease-in-out infinite; }
+    .premium-coast .kite-roll { animation: coast-roll 22s linear infinite; }
+    .premium-coast .kite-tuck { animation: coast-tuck 22s linear infinite; }
+    .premium-coast .kite-front { animation: coast-release 22s linear infinite; }
+    .premium-coast .kite-back { animation: coast-reach 22s linear infinite; }
+    .premium-coast .kite-deck { animation: coast-deck 22s ease-in-out infinite; }
+    .premium-coast .kite-legs { animation: coast-knees 22s ease-in-out infinite; }
+    .premium-coast .kite-wake { animation: coast-wake 22s linear infinite; }
+    .premium-coast .chop { animation: coast-rock .4s ease-in-out infinite alternate; }
+    .premium-coast .spray { animation: coast-spray .25s ease-in-out infinite alternate; }
+    .premium-coast .lift { animation: coast-lift 1.3s ease-in-out infinite alternate; }
+    .premium-coast .rod { animation: coast-bite 22s ease-in-out infinite; }
+    .premium-coast .fishing-line { animation: coast-reel 22s ease-in-out infinite; }
+    .premium-coast .catch { animation: coast-escape 22s infinite; }
+    .premium-coast .splash { animation: coast-splash 22s infinite; }
+    .premium-coast .surprise { animation: coast-surprise 22s infinite; }
+    .premium-coast .dive-site { animation: coast-dive-site 88s steps(1) infinite; }
+    .premium-coast .snorkeller { animation: coast-peek 22s ease-in-out infinite; }
+    .premium-coast .glance { animation: coast-look 22s ease-in-out infinite; }
+    .premium-coast .ripple { animation: coast-ripple 22s ease-in-out infinite; }
+    .premium-coast .bubbles circle { animation: coast-bubble 22s ease-out infinite; }
+    .premium-coast .bubbles circle:nth-child(2) { animation-delay: .22s; }
+    .premium-coast .bubbles circle:nth-child(3) { animation-delay: .46s; }
+    .premium-coast:has(input:checked) svg * { animation-play-state: paused; }
+}
+/* Keep the top of the line on the rod tip through the tug, lift and release. */
+@keyframes coast-bite {
+    48%, 62% { d: path("M1-9Q20-33 39-25"); }
+    49%, 51% { d: path("M1-9Q32-41 40-22"); }
+    50% { d: path("M1-9Q23-34 39-25"); }
+    54%, 56% { d: path("M1-9Q6-54 24-48"); }
+    57% { d: path("M1-9Q6-40 20-53"); }
+}
+@keyframes coast-reel {
+    48%, 50%, 62% { transform: translate(39px, -25px); }
+    49%, 51% { transform: translate(40px, -22px); }
+    54%, 56% { transform: translate(24px, -48px); }
+    57% { transform: translate(20px, -53px); }
+}
+@keyframes coast-escape {
+    0%, 51%, 61%, 100% { opacity: 0; transform: translate(44px, 3px); }
+    51.5% { opacity: 1; transform: translate(43px, 1px); }
+    54% { transform: translate(28px, -23px) rotate(-18deg); }
+    56% { transform: translate(28px, -23px) rotate(16deg); animation-timing-function: ease-out; }
+    58% { transform: translate(48px, -36px) rotate(95deg); animation-timing-function: ease-in; }
+    60% { opacity: 1; transform: translate(70px, 0) rotate(165deg); }
+    60.9% { opacity: 0; transform: translate(72px, 14px) rotate(180deg); }
+}
+@keyframes coast-splash {
+    59.8%, 62% { opacity: 0; }
+    60.5% { opacity: 1; }
+}
+@keyframes coast-surprise {
+    57%, 65% { opacity: 0; transform: scale(.4); }
+    58% { opacity: 1; transform: scale(1.25) rotate(-8deg); }
+    59%, 64% { opacity: 1; transform: scale(1); }
+}
+@keyframes coast-kite {
+    0%, 79% { transform: translateX(-210px); }
+    87% { transform: translateX(134px); }
+    95% { transform: translateX(325px); }
+    100% { transform: translateX(610px); }
+}
+@keyframes coast-hop {
+    87% { transform: translateY(0); animation-timing-function: cubic-bezier(.33,.67,.67,1); }
+    91% { transform: translateY(-48px); animation-timing-function: cubic-bezier(.33,0,.67,.33); }
+    95% { transform: translateY(0); }
+}
+/* Send to twelve for lift, then redirect to two before the board touches down. */
+@keyframes coast-steer {
+    0%, 83.5%, 98%, 100% { transform: rotate(69deg); }
+    87%, 90% { transform: rotate(0deg); }
+    95% { transform: rotate(60deg); }
+}
+@keyframes coast-roll {
+    0%, 87% { transform: rotate(0); }
+    88.5% { transform: rotate(-30deg); }
+    91% { transform: rotate(-180deg); }
+    93.5% { transform: rotate(-330deg); }
+    95%, 100% { transform: rotate(-360deg); }
+}
+/* Pull the bar to the back hip and swap hands halfway through the rotation. */
+@keyframes coast-tuck {
+    87%, 95% { transform: translate(0); }
+    90%, 92% { transform: translate(22px, -18px); }
+}
+@keyframes coast-release {
+    83.5%, 95% { d: path("M-21 7L-11 4L-2-5"); }
+    87% { d: path("M-21 7L-14 1L-5 0"); }
+    90% { d: path("M1-11L-9-8L0 0"); }
+    91.5% { d: path("M1-11L10-15L17-23"); }
+    92% { d: path("M1-11L10-11L16-13"); }
+    94% { d: path("M-14 1L-10-4L0 0"); }
+}
+@keyframes coast-reach {
+    83.5%, 95% { d: path("M-21 7L-8 10L2 5"); }
+    87% { d: path("M-21 7L-7 8L5 0"); }
+    88.5% { d: path("M-10-2L-5-14L4-18"); }
+    90%, 92% { d: path("M1-11L-8-5L0 0"); }
+    94% { d: path("M-14 1L-6 7L0 0"); }
+}
+@keyframes coast-knees {
+    87%, 95% { d: path("M-14 21L-7 27L-13 36M-14 21L0 25L9 35"); }
+    90%, 92% { d: path("M-14 21L-4 19L-13 28M-14 21L-1 15L9 27"); }
+}
+@keyframes coast-deck {
+    87%, 95% { transform: translateY(0); }
+    90%, 92% { transform: translateY(-8px); }
+}
+@keyframes coast-wake {
+    87%, 95% { opacity: 1; }
+    87.3%, 94.7% { opacity: 0; }
+}
+/* Shift the snorkeller only while submerged. */
+@keyframes coast-dive-site {
+    0%, 100% { transform: translateX(136px); }
+    25% { transform: translateX(311px); }
+    50% { transform: translateX(65px); }
+    75% { transform: translateX(405px); }
+}
+@keyframes coast-peek {
+    0%, 25%, 37%, 100% { transform: translateY(48px); }
+    27% { transform: translateY(-3px) rotate(-6deg); }
+    28%, 31% { transform: translateY(1px) rotate(-4deg); }
+    32%, 35% { transform: rotate(6deg); }
+}
+@keyframes coast-look {
+    0%, 28%, 34%, 100% { transform: translateX(0); }
+    29%, 31% { transform: translateX(-3px); }
+    32%, 33% { transform: translateX(3px); }
+}
+@keyframes coast-ripple {
+    25%, 41% { opacity: 0; }
+    27%, 37% { opacity: .9; }
+}
+@keyframes coast-bubble {
+    0%, 36.5%, 100% { opacity: 0; transform: translateY(6px); }
+    37.5% { opacity: 1; transform: translate(-2px, -8px); }
+    40% { opacity: .9; transform: translate(3px, -22px); }
+    41% { opacity: 0; transform: translateY(-28px); }
+}
+@keyframes coast-drift {
+    from { transform: translateX(-160px); }
+    to { transform: translateX(520px); }
+}
+@keyframes coast-sail {
+    from { transform: translateX(-65px); }
+    to { transform: translateX(625px); }
+}
+@keyframes coast-flutter {
+    0%, 100% { d: path("M11-99Q17-100 22-98T32-96Q26-95 22-94T11-91Z"); }
+    35% { d: path("M11-99Q17-97 22-97T31-98Q26-95 22-93T11-91Z"); }
+    70% { d: path("M11-99Q17-101 22-98T32-94Q26-93 22-94T11-91Z"); }
+}
+@keyframes coast-pass {
+    0% { transform: translateX(-70px); }
+    28%, 100% { transform: translateX(625px); }
+}
+@keyframes coast-zoom {
+    0% { transform: translateX(580px); }
+    16%, 100% { transform: translateX(-150px); }
+}
+@keyframes coast-rock {
+    from { transform: translateY(-1px) rotate(-1.5deg); }
+    to { transform: translateY(1px) rotate(1.5deg); }
+}
+@keyframes coast-lift {
+    from { transform: translateY(-3px) rotate(-3deg); }
+    to { transform: translateY(2px) rotate(2deg); }
+}
+@keyframes coast-wave {
+    from { transform: translate(-18px, -1px); }
+    to { transform: translate(18px, 1px); }
+}
+@keyframes coast-glint {
+    from { opacity: .4; transform: translateX(-5px); }
+    to { opacity: .9; transform: translateX(5px); }
+}
+@keyframes coast-spray {
+    to { transform: scale(1.12, .65); opacity: .65; }
+}
+@keyframes coast-soar {
+    0%, 100% { transform: translate(80px, 34px) rotate(-9deg); }
+    26% { transform: translate(302px, 17px) rotate(6deg); }
+    48% { transform: translate(452px, 54px) rotate(18deg) scale(.8); }
+    66% { transform: translate(267px, 37px) rotate(-12deg) scale(.75); }
+    85% { transform: translate(34px, 65px) rotate(8deg); }
+}
+@keyframes coast-flap {
+    0%, 32%, 64%, 100% { transform: rotate(5deg); }
+    8%, 24%, 40%, 56% { transform: rotate(-15deg); }
+    16%, 48% { transform: rotate(48deg); }
+}
