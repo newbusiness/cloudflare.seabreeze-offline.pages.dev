@@ -10,7 +10,7 @@ cloudflare offline [--dry-run]             Alias for maint
 cloudflare check [--all]                   Check access without uploading
 cloudflare -? | -h | --help                Show this help
 
-Publishing replaces the Pages site and refreshes the zone's 500 error template.
+Publishing starts automatically after preflight and refreshes the 500 error template.
 --all updates all seven zone templates. No command takes the origin offline.
 --dry-run writes previews under .local/preview without contacting Cloudflare.`;
 
@@ -52,6 +52,7 @@ async function main([command, ...flags]) {
   const keys = all ? routes.filter(key => messages[key].id) : ['500'];
   if (command === 'check') return inspect(keys);
   const maintenance = command === 'maint' ? await notice() : null;
+  terminal?.close();
   const pages = site(maintenance);
   if (dryRun) {
     writeSite('.local/preview', site(maintenance, true));
@@ -63,8 +64,6 @@ async function main([command, ...flags]) {
   const target = await inspect(keys);
   console.log(maintenance ? 'Replace the outage message. This does not enable a maintenance rule.' :
     'Restore standard outage copy, replacing any maintenance notice.');
-  if (await ask('Type publish to deploy to production: ') !== 'publish') return console.log('Cancelled.');
-  terminal.close();
   if (maintenance && maintenance.until <= Date.now()) throw new Error('The maintenance window has already passed.');
   await publish(pages, target);
 }

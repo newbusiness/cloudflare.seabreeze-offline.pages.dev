@@ -22,8 +22,9 @@ From this checkout you can also run `./cloudflare`.
 | `cloudflare publish --all` | Also replace the six other zone templates, including security challenges |
 | `cloudflare maint` or `cloudflare offline` | Ask for public wording and duration, publish the site and refresh the 500 class template |
 
-All production writes require typing `publish`. The first deployment replaces
-the complete Pages project. Confirm it contains only the offline site and
+Publishing starts automatically after preflight. Maintenance asks only for
+the message and duration. Use `--dry-run` to preview without uploading.
+Each deployment replaces the complete Pages project. Confirm it contains only the offline site and
 check any existing Git integration before pushing this repository. The repo
 root is a local gallery, never the Pages output directory.
 
